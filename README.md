@@ -19,6 +19,14 @@ http://localhost:8765 を開く。ビルドは不要（HTML・CSS・JS のみ）
 - サーバーが立ったら `config.js` の `server.ready` を `true` にする
 - `main` に push すると1〜2分で公開される
 
+## og.png を作り直す
+
+SNS で共有されたときの画像 `og.png`（1200×630）の元は `tools/og/og.html`。文言を変えたら、手元のサーバーを動かしたまま次を実行する（Playwright が要る）。
+
+```bash
+node tools/og/render.cjs
+```
+
 ## 素材について
 
 Mojang の素材（ロゴ・テクスチャ・フォント・音楽）は使っていない。背景・ボタン・BGM・効果音はすべて自作か、その場で生成している。
