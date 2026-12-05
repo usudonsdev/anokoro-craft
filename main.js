@@ -13,6 +13,17 @@
   $$("[data-bedrock-host]").forEach(e => (e.textContent = sv.ready ? sv.bedrockHost : "公開前"));
   $$("[data-bedrock-port]").forEach(e => (e.textContent = sv.ready ? sv.bedrockPort : "—"));
 
+  // 開いている時間。公開前は「予定」として見せ、公開後は「準備中」の断り書きを消す
+  $("#hours-title").textContent = sv.ready ? "開いている時間（日本時間）" : "開く予定の時間（日本時間）";
+  $("#hours-pending").hidden = sv.ready;
+  if (sv.hours?.length) {
+    $("#hours-list").replaceChildren(...sv.hours.map(h => {
+      const li = document.createElement("li"), d = document.createElement("span"), t = document.createElement("b");
+      d.textContent = h.days; t.textContent = h.time; li.append(d, t);
+      return li;
+    }));
+  }
+
   // 統合版のワンクリック追加（Windows・iOS・Android の統合版が対応）
   const bedrockLink = $("#bedrock-link");
   bedrockLink.href = `minecraft://?addExternalServer=${encodeURIComponent(S.name)}|${sv.bedrockHost}:${sv.bedrockPort}`;

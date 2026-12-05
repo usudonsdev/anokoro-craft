@@ -134,6 +134,17 @@
         <p class="note">ゲーム機でオンラインで遊ぶには、ゲーム機のオンラインサービス（Nintendo Switch Online・PlayStation Plus など）への加入が必要な場合があります。</p>
       </div>
 
+      <!-- 開いている時間。中身は config.js の server.hours から入れる（下は読み込めなかったとき用の同じ内容） -->
+      <div class="hours" id="hours">
+        <h3 id="hours-title">開く予定の時間（日本時間）</h3>
+        <ul id="hours-list">
+          <li><span>平日</span><b>19:00〜21:00</b></li>
+          <li><span>土日・祝日・振替休日</span><b>13:00〜18:00</b></li>
+        </ul>
+        <p class="note" id="hours-pending">サーバーはまだ準備中です。公開したあとは、上の時間に開ける予定です。</p>
+        <p class="note">この時間の外でも、Java版・スマホ・Windows からは、アドレスで入ろうとするとサーバーが起動します。起動には1〜3分かかり、最初は「接続できません」と出るので、少し待ってから入り直してください。ゲーム機からは、開いている時間にだけ入れます。</p>
+      </div>
+
       <div class="server-box" id="server-box">
         <div class="server-icon" aria-hidden="true"></div>
         <div class="server-info">
