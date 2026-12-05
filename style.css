@@ -87,6 +87,8 @@ body {
 .mc-btn.primary { font-size: 20px; min-height: 52px; }
 .mc-btn.wide { width: 100%; }
 .mc-btn.small { min-height: 30px; font-size: 14px; padding: 4px 12px; }
+/* 各画面の下に置く「もどる」。題名画面のメニューと同じ幅にそろえる */
+.mc-btn.back { width: min(420px, 100%); }
 
 .status-chip { margin-top: 10px; font-size: 14px; color: var(--dim); }
 .status-chip.online { color: var(--green); }
