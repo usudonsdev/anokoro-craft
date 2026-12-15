@@ -230,3 +230,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .splash, .timeline li.now::before { animation: none; }
 }
+
+/* 起動して状態を見る（押したときだけ調べる） */
+.wake { margin-top: 10px; }
+.wake .note { margin: 8px 0 0; }
+.wake .mc-btn[hidden] { display: none; } /* .mc-btn の display が hidden 属性に勝たないように */

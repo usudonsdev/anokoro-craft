@@ -151,24 +151,60 @@
   requestAnimationFrame(pollPad);
 
   /* ---------- サーバー状態 ---------- */
+  // サーバーは「アドレスを引かれたら起動する」作り（anokoro-craft-server の dns.yaml：Route 53 の
+  // クエリログ → 起動用 Lambda。どの名前の問い合わせでも起動する）。状態を調べるサービス
+  // （api.mcsrvstat.us）は調べるたびにアドレスを引くので、ページを開いただけで・定期的に調べると、
+  // 見に来た人の数だけサーバーを起こしてしまう（止まるまで 30 分ほど動き、費用がかかる）。
+  // DNS を引かずに状態を知る手段は今のサーバーに無いので、自動では調べない。
+  // 調べるのは、利用者が「起動して状態を見る」を押したときだけ（入ろうとしたのと同じ扱い）。
+  const chip = $("#status-chip"), motd = $("#server-motd"), players = $("#server-players"), bars = $(".bars");
+  const wakeBtn = $("#wake-btn");
+  const RECHECK_MS = 30000, RECHECK_MAX = 8; // 起動に 2〜3 分かかるので、押したあとは 30 秒おきに 4 分まで見る
+  let recheckTimer, rechecks = 0;
+
+  if (!sv.ready) {
+    chip.textContent = `● サーバー準備中（${sv.openDate}）`;
+    motd.textContent = `公開日：${sv.openDate}`;
+    wakeBtn.hidden = true;
+  } else {
+    chip.textContent = "● 入ろうとしたときに起動します（2〜3分）";
+    motd.textContent = "ふだんは止まっています。入ろうとすると起動し、2〜3分で入れます";
+    wakeBtn.hidden = false;
+    wakeBtn.addEventListener("click", () => {
+      clearTimeout(recheckTimer); rechecks = 0;
+      status();
+    });
+  }
+
+  function showOnline(d) {
+    chip.classList.add("online");
+    chip.textContent = `● オンライン ${d.players.online}/${d.players.max}人`;
+    motd.textContent = (d.motd?.clean || []).join(" ") || "オンライン";
+    players.textContent = `${d.players.online}/${d.players.max}`;
+    bars.classList.replace("off", "on");
+  }
+  function showStarting() {
+    chip.classList.remove("online");
+    chip.textContent = "● 起動しています（2〜3分）";
+    motd.textContent = "起動しています。2〜3分たってから入ってください";
+    players.textContent = "-/-";
+    bars.classList.replace("on", "off");
+  }
   async function status() {
-    const chip = $("#status-chip"), motd = $("#server-motd"), players = $("#server-players"), bars = $(".bars");
-    if (!sv.ready) { chip.textContent = `● サーバー準備中（${sv.openDate}）`; motd.textContent = `公開日：${sv.openDate}`; return; }
+    wakeBtn.disabled = true;
     try {
       const r = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(javaAddr)}`);
       const d = await r.json();
-      if (d.online) {
-        chip.classList.add("online");
-        chip.textContent = `● オンライン ${d.players.online}/${d.players.max}人`;
-        motd.textContent = (d.motd?.clean || []).join(" ") || "オンライン";
-        players.textContent = `${d.players.online}/${d.players.max}`;
-        bars.classList.replace("off", "on");
-      } else {
-        chip.textContent = "● メンテナンス中"; motd.textContent = "現在オフラインです";
-      }
-    } catch { chip.textContent = "● 状態を取得できませんでした"; }
+      if (d.online) { showOnline(d); wakeBtn.disabled = false; return; }
+      showStarting();
+      if (++rechecks <= RECHECK_MAX) { recheckTimer = setTimeout(status, RECHECK_MS); return; }
+      chip.textContent = "● 起動を確かめられませんでした";
+      motd.textContent = "まだ起動を確かめられません。少し待ってから、もう一度入ってみてください";
+    } catch {
+      chip.textContent = "● 状態を取得できませんでした";
+    }
+    wakeBtn.disabled = false;
   }
-  status(); setInterval(status, 60000);
 
   /* ---------- 背景：オリジナルのブロック風パノラマ ---------- */
   const cv = $("#panorama"), g = cv.getContext("2d");
