@@ -151,6 +151,12 @@
         </div>
         <div class="server-ping" id="server-ping"><span class="bars off"></span><span id="server-players">-/-</span></div>
       </div>
+      <!-- 状態はページを開いただけでは調べない（調べるとサーバーが起動して費用がかかるため。main.js の「サーバー状態」） -->
+      <div class="wake">
+        <button class="mc-btn small" id="wake-btn" hidden>起動して状態を見る</button>
+        <p class="note">サーバーはふだん止まっていて、だれかが入ろうとしたときに起動します。入れるまで2〜3分かかるので、最初に「接続できません」と出たら、少し待ってから入り直してください。だれもいない状態が続くと止まります。<br>
+          ゲーム機（フレンド経由）からは、サーバーを起動できません。だれかが起動して動いている間だけ入れます。</p>
+      </div>
     </div>
     <button class="mc-btn back" data-go="title">もどる</button>
   </section>
