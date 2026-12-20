@@ -17,7 +17,7 @@ http://localhost:8765 を開く。ビルドは不要（HTML・CSS・JS のみ）
 
 - 文言・サーバーアドレス・リンクは `config.js` だけ書き換えればよい
 - サーバーが立ったら `config.js` の `server.ready` を `true` にする
-- 開いている時間は `config.js` の `server.hours`。サーバー側の設定（`anokoro-craft-server` の `server/README.md`「開いている時間」）を変えたら合わせる
+- 開いている時間は `config.js` の `server.hours`。今のサーバーは決まった時間には開けず、入ろうとしたときに起動する（サーバー 0.7.0〜。`server/README.md`「開いている時間」）ので空にしてある（空なら「入ろうとしたときに起動する」説明を出す）。サーバー側で `WeekdayHours`・`WeekendHours` に時間を決めたら、ここにも書く
 - `main` に push すると1〜2分で公開される
 
 ## og.png を作り直す

@@ -13,15 +13,21 @@
   $$("[data-bedrock-host]").forEach(e => (e.textContent = sv.ready ? sv.bedrockHost : "公開前"));
   $$("[data-bedrock-port]").forEach(e => (e.textContent = sv.ready ? sv.bedrockPort : "—"));
 
-  // 開いている時間。公開前は「予定」として見せ、公開後は「準備中」の断り書きを消す
-  $("#hours-title").textContent = sv.ready ? "開いている時間（日本時間）" : "開く予定の時間（日本時間）";
+  // 開いている時間。config.js の server.hours が空なら、決まった時間は無く「入ろうとしたときに起動する」
+  // 運用なので、その説明だけ出す。時間が書かれていれば、時間の一覧を出す（サーバー側で時間を決めて開けるとき）。
+  // 公開前は「予定」として見せ、公開後は「準備中」の断り書きを消す
+  const hasHours = !!sv.hours?.length;
+  $("#hours-title").textContent = !hasHours ? "サーバーの開き方" : sv.ready ? "開いている時間（日本時間）" : "開く予定の時間（日本時間）";
   $("#hours-pending").hidden = sv.ready;
-  if (sv.hours?.length) {
+  $("#hours-list").hidden = !hasHours;
+  if (hasHours) {
     $("#hours-list").replaceChildren(...sv.hours.map(h => {
       const li = document.createElement("li"), d = document.createElement("span"), t = document.createElement("b");
       d.textContent = h.days; t.textContent = h.time; li.append(d, t);
       return li;
     }));
+    $("#hours-ondemand").textContent = "この時間の外でも、Java版・スマホ・Windows からは、アドレスで入ろうとするとサーバーが起動します。起動には2〜3分かかり、最初は「接続できません」と出るので、少し待ってから入り直してください。";
+    $("#hours-console").textContent = "ゲーム機（フレンド経由）からは、サーバーを起動できません。開いている時間と、だれかが起動して動いている間だけ入れます。";
   }
 
   // 統合版のワンクリック追加（Windows・iOS・Android の統合版が対応）
