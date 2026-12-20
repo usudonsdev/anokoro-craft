@@ -87,6 +87,8 @@ body {
 .mc-btn.primary { font-size: 20px; min-height: 52px; }
 .mc-btn.wide { width: 100%; }
 .mc-btn.small { min-height: 30px; font-size: 14px; padding: 4px 12px; }
+/* 各画面の下に置く「もどる」。題名画面のメニューと同じ幅にそろえる */
+.mc-btn.back { width: min(420px, 100%); }
 
 .status-chip { margin-top: 10px; font-size: 14px; color: var(--dim); }
 .status-chip.online { color: var(--green); }
@@ -127,6 +129,13 @@ body {
 .addr .mc-btn { margin-left: auto; }
 .steps { margin: 10px 0; padding-left: 1.4em; }
 .steps li { margin: 2px 0; }
+
+/* 開いている時間 */
+.hours { margin-top: 22px; padding: 10px 14px; background: rgba(0,0,0,.35); border: 2px solid #444; }
+.hours h3 { margin: 0 0 4px; font-size: 17px; font-weight: normal; color: var(--gold); }
+.hours ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.hours li { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: space-between; padding: 3px 0; border-bottom: 2px dotted #555; }
+.hours li b { font-weight: normal; color: #fff; }
 
 /* サーバーリスト風の表示 */
 .server-box {
